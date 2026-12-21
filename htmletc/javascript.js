@@ -1,9 +1,30 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const menu = document.querySelector('.main-nav');
+const cartOpen = document.querySelector('#cart-open');
+const cartDialog = document.querySelector('#cart-dialog');
+const cartClose = document.querySelector('#cart-close');
 const cartCount = document.querySelector('.cart-count');
+const cartItemsElement = document.querySelector('#cart-items');
+const cartEmpty = document.querySelector('#cart-empty');
+const cartTotalRow = document.querySelector('#cart-total-row');
+const cartTotal = document.querySelector('#cart-total');
+const checkoutForm = document.querySelector('#checkout-form');
+const checkoutSubmit = document.querySelector('#checkout-submit');
+const checkoutStatus = document.querySelector('#checkout-status');
+const orderSuccess = document.querySelector('#order-success');
+const orderSuccessMessage = document.querySelector('#order-success-message');
+const continueShopping = document.querySelector('#continue-shopping');
 const toast = document.querySelector('.toast');
-let itemsInCart = 0;
+const emailConfig = window.FENIX_EMAIL_CONFIG || {};
+const cart = new Map();
+let orderComplete = false;
 let toastTimeout;
+
+const currency = new Intl.NumberFormat('es-AR', {
+    style: 'currency',
+    currency: 'ARS',
+    maximumFractionDigits: 0
+});
 
 menuToggle.addEventListener('click', () => {
     const isOpen = menu.classList.toggle('is-open');
@@ -19,15 +40,268 @@ menu.querySelectorAll('a').forEach((link) => {
     });
 });
 
+function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    window.clearTimeout(toastTimeout);
+    toastTimeout = window.setTimeout(() => {
+        toast.classList.remove('is-visible');
+    }, 2400);
+}
+
+function setCheckoutStatus(message, isError) {
+    checkoutStatus.textContent = message;
+    checkoutStatus.classList.toggle('is-error', Boolean(isError));
+}
+
+function getQuantityInCart() {
+    return Array.from(cart.values()).reduce((total, item) => total + item.quantity, 0);
+}
+
+function updateCartCount() {
+    const quantity = getQuantityInCart();
+    cartCount.textContent = String(quantity);
+    cartOpen.setAttribute('aria-label', `Abrir bolsa con ${quantity} productos`);
+}
+
+function createQuantityButton(label, action, productName, description) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quantity-button';
+    button.dataset.cartAction = action;
+    button.dataset.product = productName;
+    button.setAttribute('aria-label', description);
+    button.textContent = label;
+    return button;
+}
+
+function renderCart() {
+    const hasItems = cart.size > 0;
+    cartItemsElement.replaceChildren();
+
+    cart.forEach((item, productName) => {
+        const row = document.createElement('article');
+        row.className = 'cart-item';
+
+        const details = document.createElement('div');
+        details.className = 'cart-item-details';
+
+        const title = document.createElement('h3');
+        title.textContent = productName;
+
+        const unitPrice = document.createElement('p');
+        unitPrice.textContent = `${currency.format(item.price)} c/u`;
+
+        const controls = document.createElement('div');
+        controls.className = 'cart-item-controls';
+        controls.append(
+            createQuantityButton('−', 'decrease', productName, `Quitar una unidad de ${productName}`),
+        );
+
+        const quantity = document.createElement('span');
+        quantity.className = 'cart-item-quantity';
+        quantity.textContent = String(item.quantity);
+        quantity.setAttribute('aria-label', 'Cantidad');
+        controls.append(
+            quantity,
+            createQuantityButton('+', 'increase', productName, `Agregar una unidad de ${productName}`),
+        );
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'cart-remove';
+        remove.dataset.cartAction = 'remove';
+        remove.dataset.product = productName;
+        remove.textContent = 'Quitar';
+        controls.append(remove);
+
+        const subtotal = document.createElement('strong');
+        subtotal.className = 'cart-item-subtotal';
+        subtotal.textContent = currency.format(item.price * item.quantity);
+
+        details.append(title, unitPrice);
+        row.append(details, controls, subtotal);
+        cartItemsElement.append(row);
+    });
+
+    const total = Array.from(cart.values()).reduce((sum, item) => sum + item.price * item.quantity, 0);
+    cartEmpty.hidden = hasItems || orderComplete;
+    cartItemsElement.hidden = !hasItems || orderComplete;
+    cartTotalRow.hidden = !hasItems || orderComplete;
+    checkoutForm.hidden = !hasItems || orderComplete;
+    orderSuccess.hidden = !orderComplete;
+    cartTotal.textContent = currency.format(total);
+    updateCartCount();
+}
+
 document.querySelectorAll('.add-to-cart').forEach((button) => {
     button.addEventListener('click', () => {
-        itemsInCart += 1;
-        cartCount.textContent = String(itemsInCart);
-        toast.textContent = `${button.dataset.product} se agregó a tu bolsa`;
-        toast.classList.add('is-visible');
-        window.clearTimeout(toastTimeout);
-        toastTimeout = window.setTimeout(() => {
-            toast.classList.remove('is-visible');
-        }, 2400);
+        const productName = button.dataset.product;
+        const productCard = button.closest('.product-card');
+        const priceElement = productCard ? productCard.querySelector('.price') : null;
+        const price = priceElement ? Number(priceElement.textContent.replace(/\D/g, '')) : 0;
+
+        if (!productName || !Number.isSafeInteger(price) || price <= 0) {
+            console.error('No se pudo agregar el producto: falta un nombre o precio válido.');
+            showToast('No se pudo agregar este producto. Probá de nuevo.');
+            return;
+        }
+
+        const item = cart.get(productName);
+        cart.set(productName, { price, quantity: item ? item.quantity + 1 : 1 });
+        orderComplete = false;
+        renderCart();
+        showToast(`${productName} se agregó a tu bolsa`);
     });
 });
+
+cartOpen.addEventListener('click', () => {
+    orderComplete = false;
+    renderCart();
+    cartDialog.showModal();
+});
+
+cartClose.addEventListener('click', () => {
+    cartDialog.close();
+});
+
+continueShopping.addEventListener('click', () => {
+    orderComplete = false;
+    renderCart();
+    cartDialog.close();
+});
+
+cartDialog.addEventListener('click', (event) => {
+    if (event.target === cartDialog) {
+        cartDialog.close();
+    }
+});
+
+cartItemsElement.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-cart-action]');
+    if (!button) return;
+
+    const productName = button.dataset.product;
+    const item = cart.get(productName);
+    if (!item) return;
+
+    if (button.dataset.cartAction === 'increase') {
+        item.quantity += 1;
+    } else if (button.dataset.cartAction === 'decrease' && item.quantity > 1) {
+        item.quantity -= 1;
+    } else if (button.dataset.cartAction === 'remove' || button.dataset.cartAction === 'decrease') {
+        cart.delete(productName);
+    }
+
+    renderCart();
+});
+
+function getEmailSetupError() {
+    if (!window.emailjs || typeof window.emailjs.send !== 'function') {
+        return 'No se pudo cargar EmailJS. Revisá tu conexión e intentá de nuevo.';
+    }
+
+    const requiredSettings = [
+        emailConfig.serviceId,
+        emailConfig.publicKey,
+        emailConfig.orderTemplateId,
+        emailConfig.receiptTemplateId,
+        emailConfig.shopEmail
+    ];
+
+    if (requiredSettings.some((value) => typeof value !== 'string' || value.trim() === '')) {
+        return 'Falta configurar EmailJS. Completá Service ID, Public Key e IDs de plantillas en htmletc/email-config.js.';
+    }
+
+    if (window.location.protocol === 'file:') {
+        return 'Para enviar pedidos, publicá la página con HTTPS o probala desde un servidor local; no se puede enviar desde un archivo abierto directamente.';
+    }
+
+    return '';
+}
+
+function buildOrderParameters(customer, orderNumber, orderDate, itemLines, total) {
+    return {
+        to_email: emailConfig.shopEmail,
+        order_number: orderNumber,
+        order_date: orderDate,
+        customer_name: customer.name,
+        customer_email: customer.email,
+        customer_phone: customer.phone,
+        delivery_address: customer.address,
+        order_items: itemLines,
+        order_total: currency.format(total)
+    };
+}
+
+checkoutForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    setCheckoutStatus('', false);
+
+    const setupError = getEmailSetupError();
+    if (setupError) {
+        setCheckoutStatus(setupError, true);
+        return;
+    }
+
+    const formData = new FormData(checkoutForm);
+    const customer = {
+        name: String(formData.get('customer_name')).trim(),
+        email: String(formData.get('customer_email')).trim(),
+        phone: String(formData.get('customer_phone')).trim(),
+        address: String(formData.get('delivery_address')).trim()
+    };
+    const orderNumber = `FNX-${Date.now().toString(36).toUpperCase()}`;
+    const orderDate = new Date().toLocaleString('es-AR');
+    const itemLines = Array.from(cart.entries())
+        .map(([productName, item]) => `${item.quantity} × ${productName} — ${currency.format(item.price * item.quantity)}`)
+        .join('\n');
+    const total = Array.from(cart.values()).reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const orderParameters = buildOrderParameters(customer, orderNumber, orderDate, itemLines, total);
+
+    checkoutSubmit.disabled = true;
+    checkoutSubmit.textContent = 'ENVIANDO PEDIDO…';
+
+    try {
+        await window.emailjs.send(
+            emailConfig.serviceId,
+            emailConfig.orderTemplateId,
+            orderParameters,
+            { publicKey: emailConfig.publicKey }
+        );
+    } catch (error) {
+        console.error('No se pudo enviar el pedido a la tienda.', error && error.status, error && error.text);
+        setCheckoutStatus('No se pudo enviar el pedido a la tienda. Revisá tu conexión e intentá nuevamente.', true);
+        checkoutSubmit.disabled = false;
+        checkoutSubmit.innerHTML = 'ENVIAR PEDIDO <span aria-hidden="true">↗</span>';
+        return;
+    }
+
+    let receiptSent = true;
+    await new Promise((resolve) => window.setTimeout(resolve, 1100));
+    try {
+        await window.emailjs.send(
+            emailConfig.serviceId,
+            emailConfig.receiptTemplateId,
+            {
+                ...orderParameters,
+                to_email: customer.email
+            },
+            { publicKey: emailConfig.publicKey }
+        );
+    } catch (error) {
+        receiptSent = false;
+        console.error('El pedido llegó a la tienda, pero no se pudo enviar el correo de confirmación.', error && error.status, error && error.text);
+    }
+
+    cart.clear();
+    orderComplete = true;
+    orderSuccessMessage.textContent = receiptSent
+        ? `El pedido ${orderNumber} llegó a la tienda. Enviamos la confirmación y la imagen de agradecimiento a ${customer.email}.`
+        : `El pedido ${orderNumber} llegó a la tienda, pero no pudimos enviar la confirmación a ${customer.email}. La tienda se pondrá en contacto.`;
+    renderCart();
+    checkoutSubmit.disabled = false;
+    checkoutSubmit.innerHTML = 'ENVIAR PEDIDO <span aria-hidden="true">↗</span>';
+});
+
+renderCart();

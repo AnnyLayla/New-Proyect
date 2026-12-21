@@ -28,14 +28,14 @@
             <a href="#accesorios">Accesorios</a>
             <a href="#noticias">Noticias</a>
         </nav>
-        <a class="cart-link" href="#catalogo" aria-label="Ver carrito">
+        <button class="cart-link" id="cart-open" type="button" aria-label="Abrir bolsa con 0 productos">
             <svg class="cart-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5 8h14l1 13H4L5 8Z" stroke="currentColor" stroke-width="1.5"/>
                 <path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.5"/>
             </svg>
             <span class="cart-label">Mi bolsa</span>
             <span class="cart-count" aria-live="polite">0</span>
-        </a>
+        </button>
     </header>
 
     <main>
@@ -88,46 +88,73 @@
                         <p class="eyebrow">DROP 01 — BTS / ARMY EDIT</p>
                         <h2>Favoritos ARMY</h2>
                     </div>
-                    <span class="product-count">04 PIEZAS / 01 MOOD</span>
+                    <span class="product-count">08 PIEZAS / 01 MOOD</span>
                 </div>
                 <figure class="collection-flatlay">
                     <div class="collection-art">
-                        <img src="img/bts-collection-flatlay.svg" alt="Ilustración original estilo flat lay de ropa y accesorios BTS/ARMY" loading="lazy">
-                        <img class="army-character-strip" src="img/army-chibi-mascots.svg" alt="" aria-hidden="true" loading="lazy">
+                        <img src="img/bts-sportwear-collection.png" alt="Colección BTS con remeras, musculosas y shorts en tonos violeta, blanco y negro" loading="lazy">
                     </div>
-                    <figcaption>UNA COLECCIÓN PARA ARMY · ESTILO CHIBI ORIGINAL</figcaption>
+                    <figcaption>DROP BTS · REMERAS, MUSCULOSAS Y SHORTS</figcaption>
                 </figure>
                 <div class="product-grid">
                     <article class="product-card" id="remeras">
-                        <a class="product-image product-image-shirt" href="#remeras" aria-label="Remera BTS ARMY Purple Tee, ver producto">
+                        <a class="product-image product-image-shirt-black" href="#remeras" aria-label="Remera negra BTS con ilustración de los integrantes">
+                            <span class="product-tag">BTS · YOUTH TEE</span>
+                        </a>
+                        <div class="product-info"><div><p class="product-type">REMERAS BTS</p><h3>BTS Youth Black Tee</h3></div><span class="price">$28.000</span></div>
+                        <button class="add-to-cart" type="button" data-product="BTS Youth Black Tee">AGREGAR A MI BOLSA <span>+</span></button>
+                    </article>
+                    <article class="product-card">
+                        <a class="product-image product-image-shirt-white" href="#remeras" aria-label="Remera blanca BTS Life Goes On con ilustración floral">
+                            <span class="product-tag">BTS · LIFE GOES ON</span>
+                        </a>
+                        <div class="product-info"><div><p class="product-type">REMERAS BTS</p><h3>Life Goes On Tee</h3></div><span class="price">$28.000</span></div>
+                        <button class="add-to-cart" type="button" data-product="Life Goes On Tee">AGREGAR A MI BOLSA <span>+</span></button>
+                    </article>
+                    <article class="product-card">
+                        <a class="product-image product-image-shirt-lavender" href="#remeras" aria-label="Remera lavanda BTS con los nombres de los integrantes">
                             <span class="product-tag">BTS · ARMY EDIT</span>
                         </a>
-                        <div class="product-info"><div><p class="product-type">REMERAS BTS</p><h3>ARMY Purple Tee</h3></div><span class="price">$28.000</span></div>
-                        <button class="add-to-cart" type="button" data-product="ARMY Purple Tee">AGREGAR A MI BOLSA <span>+</span></button>
+                        <div class="product-info"><div><p class="product-type">REMERAS BTS</p><h3>ARMY Names Tee</h3></div><span class="price">$28.000</span></div>
+                        <button class="add-to-cart" type="button" data-product="ARMY Names Tee">AGREGAR A MI BOLSA <span>+</span></button>
                     </article>
                     <article class="product-card" id="buzos">
-                        <a class="product-image product-image-hoodie" href="#buzos" aria-label="Buzo BTS Tour Hoodie, ver producto">
-                            <span class="product-tag">BTS · PURPLE DROP</span>
+                        <a class="product-image product-image-hoodie" href="#buzos" aria-label="Conjunto de buzo y accesorios BTS en tonos violeta">
+                            <span class="product-tag">BTS · PURPLE LAYER</span>
                         </a>
-                        <div class="product-info"><div><p class="product-type">BUZOS BTS</p><h3>BTS Tour Hoodie</h3></div><span class="price">$54.000</span></div>
-                        <button class="add-to-cart" type="button" data-product="BTS Tour Hoodie">AGREGAR A MI BOLSA <span>+</span></button>
+                        <div class="product-info"><div><p class="product-type">BUZO + ACCESORIOS BTS</p><h3>BTS Youth Jacket Set</h3></div><span class="price">$54.000</span></div>
+                        <button class="add-to-cart" type="button" data-product="BTS Youth Jacket Set">AGREGAR A MI BOLSA <span>+</span></button>
+                    </article>
+                    <article class="product-card">
+                        <a class="product-image product-image-sportswear" href="#catalogo" aria-label="Conjunto deportivo BTS con remera y short">
+                            <span class="product-tag">BTS · VARSITY SET</span>
+                        </a>
+                        <div class="product-info"><div><p class="product-type">CONJUNTO DEPORTIVO BTS</p><h3>BTS Varsity Set</h3></div><span class="price">$48.000</span></div>
+                        <button class="add-to-cart" type="button" data-product="BTS Varsity Set">AGREGAR A MI BOLSA <span>+</span></button>
                     </article>
                     <article class="product-card" id="carteras">
-                        <a class="product-image product-image-bag" href="#carteras" aria-label="Cartera ARMY Everyday Tote, ver producto">
-                            <span class="product-tag">BTS · ARMY GOODS</span>
+                        <a class="product-image product-image-bag-black" href="#carteras" aria-label="Bolso negro BTS Youth Collection">
+                            <span class="product-tag">BTS · YOUTH BAG</span>
                         </a>
-                        <div class="product-info"><div><p class="product-type">CARTERAS BTS</p><h3>ARMY Everyday Tote</h3></div><span class="price">$39.500</span></div>
-                        <button class="add-to-cart" type="button" data-product="ARMY Everyday Tote">AGREGAR A MI BOLSA <span>+</span></button>
+                        <div class="product-info"><div><p class="product-type">CARTERAS BTS</p><h3>BTS Youth Tote</h3></div><span class="price">$39.500</span></div>
+                        <button class="add-to-cart" type="button" data-product="BTS Youth Tote">AGREGAR A MI BOLSA <span>+</span></button>
+                    </article>
+                    <article class="product-card">
+                        <a class="product-image product-image-bag-cream" href="#carteras" aria-label="Bolso de lona claro BTS Life Goes On">
+                            <span class="product-tag">BTS · LIFE GOES ON</span>
+                        </a>
+                        <div class="product-info"><div><p class="product-type">CARTERAS BTS</p><h3>Life Goes On Tote</h3></div><span class="price">$39.500</span></div>
+                        <button class="add-to-cart" type="button" data-product="Life Goes On Tote">AGREGAR A MI BOLSA <span>+</span></button>
                     </article>
                     <article class="product-card" id="jeans">
-                        <a class="product-image product-image-jeans" href="#jeans" aria-label="Jean ARMY Tour Denim, ver producto">
+                        <a class="product-image product-image-jeans" href="#jeans" aria-label="Colección de jeans BTS en negro, beige y denim">
                             <span class="product-tag">BTS · DENIM EDIT</span>
                         </a>
                         <div class="product-info"><div><p class="product-type">JEANS BTS</p><h3>ARMY Tour Denim</h3></div><span class="price">$62.000</span></div>
                         <button class="add-to-cart" type="button" data-product="ARMY Tour Denim">AGREGAR A MI BOLSA <span>+</span></button>
                     </article>
                 </div>
-                <p class="price-note">Diseños, imágenes y precios de muestra inspirados en BTS · Consultá disponibilidad y talles antes de comprar.</p>
+                <p class="price-note">Imágenes de referencia y precios de muestra · Consultá disponibilidad y talles antes de comprar.</p>
             </div>
         </section>
 
@@ -138,29 +165,50 @@
                         <p class="eyebrow">BTS · ARMY STATIONERY</p>
                         <h2>Librería para fans</h2>
                     </div>
-                    <span class="product-count">PAPELERÍA & COLECCIÓN</span>
+                    <span class="product-count">4 LIBRETAS · 2 PACKS DE STICKERS</span>
                 </div>
-                <figure class="collection-flatlay">
-                    <div class="collection-art">
-                        <img src="img/bts-library-flatlay.svg" alt="Ilustración original de cuadernos, stickers y papelería BTS/ARMY" loading="lazy">
-                        <img class="army-character-strip" src="img/army-chibi-mascots.svg" alt="" aria-hidden="true" loading="lazy">
-                    </div>
-                    <figcaption>CUADERNOS, STICKERS Y DETALLES PARA TU ESCRITORIO · ESTILO CHIBI ORIGINAL</figcaption>
-                </figure>
                 <div class="product-grid">
                     <article class="product-card" id="cuaderno">
-                        <a class="product-image product-image-notebook" href="#cuaderno" aria-label="Cuaderno BTS Army Notes">
+                        <a class="product-image product-image-notebook-notes" href="#cuaderno" aria-label="Libreta espiral BTS Notes con ilustración de los integrantes">
                             <span class="product-tag">BTS · FAN NOTES</span>
                         </a>
-                        <div class="product-info"><div><p class="product-type">LIBRERÍA BTS</p><h3>ARMY Notes Journal</h3></div><span class="price">$18.000</span></div>
-                        <button class="add-to-cart" type="button" data-product="ARMY Notes Journal">AGREGAR A MI BOLSA <span>+</span></button>
+                        <div class="product-info"><div><p class="product-type">LIBRETA ESPIRAL BTS</p><h3>ARMY Notes Spiral</h3></div><span class="price">$18.000</span></div>
+                        <button class="add-to-cart" type="button" data-product="ARMY Notes Spiral">AGREGAR A MI BOLSA <span>+</span></button>
+                    </article>
+                    <article class="product-card" id="cuaderno-dreamer">
+                        <a class="product-image product-image-notebook-dreamer" href="#cuaderno-dreamer" aria-label="Libreta espiral BTS Dreamer con mariposas violetas">
+                            <span class="product-tag">BTS · DREAMER</span>
+                        </a>
+                        <div class="product-info"><div><p class="product-type">LIBRETA ESPIRAL BTS</p><h3>Dreamer Notebook</h3></div><span class="price">$19.500</span></div>
+                        <button class="add-to-cart" type="button" data-product="Dreamer Notebook">AGREGAR A MI BOLSA <span>+</span></button>
+                    </article>
+                    <article class="product-card" id="cuaderno-youth">
+                        <a class="product-image product-image-notebook-youth" href="#cuaderno-youth" aria-label="Libreta BTS Youth con los siete integrantes">
+                            <span class="product-tag">BTS · YOUTH</span>
+                        </a>
+                        <div class="product-info"><div><p class="product-type">LIBRETA ESPIRAL BTS</p><h3>Youth BTS Notebook</h3></div><span class="price">$18.500</span></div>
+                        <button class="add-to-cart" type="button" data-product="Youth BTS Notebook">AGREGAR A MI BOLSA <span>+</span></button>
+                    </article>
+                    <article class="product-card" id="cuaderno-purple">
+                        <a class="product-image product-image-notebook-classic" href="#cuaderno-purple" aria-label="Libreta violeta BTS con el logo del grupo">
+                            <span class="product-tag">BTS · ARMY PURPLE</span>
+                        </a>
+                        <div class="product-info"><div><p class="product-type">LIBRETA BTS</p><h3>Purple Logo Journal</h3></div><span class="price">$21.000</span></div>
+                        <button class="add-to-cart" type="button" data-product="Purple Logo Journal">AGREGAR A MI BOLSA <span>+</span></button>
                     </article>
                     <article class="product-card" id="stickers">
-                        <a class="product-image product-image-stickers" href="#stickers" aria-label="Set de stickers BTS y Army">
+                        <a class="product-image product-image-stickers-main" href="#stickers" aria-label="Pack de stickers BTS con integrantes, canciones y símbolos">
                             <span class="product-tag">BTS · STICKER PACK</span>
                         </a>
-                        <div class="product-info"><div><p class="product-type">STICKERS BTS</p><h3>ARMY Sticker Set</h3></div><span class="price">$9.500</span></div>
-                        <button class="add-to-cart" type="button" data-product="ARMY Sticker Set">AGREGAR A MI BOLSA <span>+</span></button>
+                        <div class="product-info"><div><p class="product-type">STICKERS BTS</p><h3>ARMY Sticker Pack</h3></div><span class="price">$9.500</span></div>
+                        <button class="add-to-cart" type="button" data-product="ARMY Sticker Pack">AGREGAR A MI BOLSA <span>+</span></button>
+                    </article>
+                    <article class="product-card" id="stickers-extra">
+                        <a class="product-image product-image-stickers-extra" href="#stickers-extra" aria-label="Pack extendido de stickers BTS con nombres de los integrantes">
+                            <span class="product-tag">BTS · STICKER SHEET</span>
+                        </a>
+                        <div class="product-info"><div><p class="product-type">STICKERS BTS</p><h3>Member Sticker Sheet</h3></div><span class="price">$12.000</span></div>
+                        <button class="add-to-cart" type="button" data-product="Member Sticker Sheet">AGREGAR A MI BOLSA <span>+</span></button>
                     </article>
                 </div>
                 <p class="price-note">Diseños y precios de muestra · Papelería de inspiración BTS/ARMY.</p>
@@ -178,10 +226,9 @@
                 </div>
                 <figure class="collection-flatlay">
                     <div class="collection-art">
-                        <img src="img/bts-accessories-flatlay.svg" alt="Ilustración original de pins y llaveros BTS/ARMY" loading="lazy">
-                        <img class="army-character-strip" src="img/army-chibi-mascots.svg" alt="" aria-hidden="true" loading="lazy">
+                        <img src="img/bts-accessories-collection.png" alt="Colección de accesorios BTS: gorras, bolso, medias, buzo, botellas y visera en violeta y negro" loading="lazy">
                     </div>
-                    <figcaption>CHARMS Y PINS COLECCIONABLES · ESTILO CHIBI ORIGINAL</figcaption>
+                    <figcaption>ACCESORIOS BTS · VIOLETA, NEGRO Y ARMY PURPLE</figcaption>
                 </figure>
                 <div class="product-grid">
                     <article class="product-card" id="pins">
@@ -249,7 +296,42 @@
         </div>
         <div class="footer-bottom"><span>© 2026 FÉNIX K-POP BY ANALIA · TIENDA DEMO</span><span>HECHO PARA FANS, CON AMOR ✳</span></div>
     </footer>
+    <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+        <div class="cart-panel">
+            <button class="cart-close" id="cart-close" type="button" aria-label="Cerrar bolsa">×</button>
+            <p class="eyebrow">BTS · ARMY SHOP</p>
+            <h2 id="cart-title">Tu bolsa</h2>
+            <p class="cart-empty" id="cart-empty">Todavía no agregaste productos.</p>
+            <div class="cart-items" id="cart-items" aria-live="polite"></div>
+            <div class="cart-total" id="cart-total-row" hidden>
+                <span>Total del pedido</span>
+                <strong id="cart-total"></strong>
+            </div>
+            <form class="checkout-form" id="checkout-form" hidden>
+                <h3>Datos para tu pedido</h3>
+                <label for="customer-name">Nombre y apellido</label>
+                <input id="customer-name" name="customer_name" autocomplete="name" required>
+                <label for="customer-email">Correo electrónico</label>
+                <input id="customer-email" name="customer_email" type="email" autocomplete="email" required>
+                <label for="customer-phone">Teléfono</label>
+                <input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" required>
+                <label for="delivery-address">Dirección de entrega</label>
+                <textarea id="delivery-address" name="delivery_address" rows="3" autocomplete="street-address" required></textarea>
+                <p class="privacy-note">Usaremos estos datos solo para gestionar el pedido y enviar su confirmación.</p>
+                <button class="button button-dark checkout-submit" id="checkout-submit" type="submit">ENVIAR PEDIDO <span aria-hidden="true">↗</span></button>
+                <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="order-success" id="order-success" hidden>
+                <h3>¡Gracias por tu pedido!</h3>
+                <p id="order-success-message"></p>
+                <img src="img/tarjeta-de-agradecimiento.jpeg" alt="Gracias por tu compra, hecho con amor para ARMY" loading="lazy">
+                <button class="button button-dark" id="continue-shopping" type="button">SEGUIR COMPRANDO</button>
+            </div>
+        </div>
+    </dialog>
     <div class="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="htmletc/email-config.js"></script>
     <script src="htmletc/javascript.js"></script>
 </body>
 </html>
