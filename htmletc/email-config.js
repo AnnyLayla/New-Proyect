@@ -1,5 +1,5 @@
 window.FENIX_EMAIL_CONFIG = {
-    serviceId: "",
+    serviceId: "service_cecyjxg",
     publicKey: "",
     orderTemplateId: "template_rol3ewh",
     receiptTemplateId: "",
