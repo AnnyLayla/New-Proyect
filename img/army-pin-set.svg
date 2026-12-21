@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800">
+  <rect width="640" height="800" fill="#eee8f5"/>
+  <circle cx="320" cy="390" r="224" fill="#e1d7ed"/>
+  <rect x="86" y="124" width="468" height="550" rx="22" fill="#fbf8ff" stroke="#aa97c0" stroke-width="7"/>
+  <path d="M86 147q0-23 23-23h422q23 0 23 23v86H86z" fill="#725b90"/>
+  <text x="320" y="185" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3">BTS PIN SET</text>
+  <g stroke="#8b75a5" stroke-width="5">
+    <circle cx="214" cy="348" r="74" fill="#d9cae9"/>
+    <path d="m214 294 16 34 39 5-28 27 7 39-34-18-34 18 7-39-28-27 39-5z" fill="#8062a4"/>
+    <circle cx="427" cy="348" r="74" fill="#eee9f5"/>
+    <path d="m427 294 16 34 39 5-28 27 7 39-34-18-34 18 7-39-28-27 39-5z" fill="#b59acb"/>
+    <circle cx="320" cy="531" r="74" fill="#c6b3dc"/>
+  </g>
+  <text x="320" y="540" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="2">ARMY</text>
+  <path d="m202 610 8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z" fill="#9077ac"/>
+  <path d="m438 610 8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z" fill="#9077ac"/>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="table" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffefa"/>
+      <stop offset="1" stop-color="#eee9e1"/>
+    </linearGradient>
+    <linearGradient id="lavender" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5d9f4"/>
+      <stop offset="1" stop-color="#c5b2df"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#574866" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="800" fill="#eeeae4"/>
+  <rect y="0" width="1200" height="160" fill="#f3f0eb"/>
+  <path d="M56 0v160m30-160v160" stroke="#fff" stroke-width="8" opacity=".8"/>
+  <path d="M0 152h1200v518H0z" fill="url(#table)"/>
+  <path d="M0 670h1200v30H0z" fill="#d9d0c6"/>
+  <path d="m120 700-34 100m994-100 34 100" stroke="#b8997d" stroke-width="24"/>
+
+  <g filter="url(#shadow)" transform="rotate(-8 180 300)">
+    <rect x="61" y="188" width="226" height="250" rx="8" fill="#bba7d8"/>
+    <rect x="77" y="199" width="208" height="238" rx="5" fill="#f7f1ff" stroke="#796694" stroke-width="3"/>
+    <path d="M88 215h188" stroke="#d3c4e7" stroke-width="2"/>
+    <g fill="#76618f">
+      <circle cx="69" cy="219" r="6"/><circle cx="69" cy="249" r="6"/><circle cx="69" cy="279" r="6"/>
+      <circle cx="69" cy="309" r="6"/><circle cx="69" cy="339" r="6"/><circle cx="69" cy="369" r="6"/>
+      <circle cx="69" cy="399" r="6"/>
+    </g>
+    <text x="177" y="272" text-anchor="middle" fill="#59467c" font-family="Arial,sans-serif" font-size="35" font-weight="700" letter-spacing="5">BTS</text>
+    <text x="177" y="306" text-anchor="middle" fill="#8062b0" font-family="Arial,sans-serif" font-size="17" letter-spacing="4">ARMY NOTES</text>
+    <path d="M116 332h122m-122 20h122m-122 20h95" stroke="#c9bbdc" stroke-width="4" stroke-linecap="round"/>
+    <path d="m177 390 7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#947ab6"/>
+  </g>
+
+  <g filter="url(#shadow)" transform="rotate(4 930 280)">
+    <path d="M871 271v-88q0-65 58-65t58 65v88" fill="none" stroke="#b69dcd" stroke-width="20"/>
+    <path d="M795 257h269l-22 317H817z" fill="#faf6ed" stroke="#9984ad" stroke-width="5"/>
+    <path d="M826 290h207m-202 244h197" stroke="#e1d8e6" stroke-width="4"/>
+    <text x="928" y="382" text-anchor="middle" fill="#725b90" font-family="Arial,sans-serif" font-size="37" font-weight="700" letter-spacing="5">BTS</text>
+    <text x="928" y="420" text-anchor="middle" fill="#8062b0" font-family="Arial,sans-serif" font-size="21" letter-spacing="6">YOUTH CLUB</text>
+    <g fill="#9b83b9">
+      <path d="m853 444 6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/>
+      <path d="m1002 444 6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/>
+    </g>
+  </g>
+
+  <g filter="url(#shadow)" transform="rotate(-4 438 514)">
+    <path d="m352 383 48-31 45 26 45-26 48 31 52 46-36 49-36-24v258H372V454l-36 24-36-49z" fill="#29262d" stroke="#51465e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M400 355q45 55 90 0" fill="none" stroke="#73637f" stroke-width="5"/>
+    <text x="447" y="492" text-anchor="middle" fill="#d6c1f1" font-family="Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="6">BTS</text>
+    <text x="447" y="527" text-anchor="middle" fill="#f3ebfc" font-family="Arial,sans-serif" font-size="20" letter-spacing="5">ARMY</text>
+    <path d="M392 548h110" stroke="#957bb4" stroke-width="4"/>
+    <g fill="#d6c1f1">
+      <path d="m418 564 6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/>
+      <path d="m470 564 6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z"/>
+    </g>
+  </g>
+
+  <g filter="url(#shadow)" transform="rotate(3 700 510)">
+    <path d="m614 390 46-30 42 23 42-23 46 30 48 43-34 47-34-22v230H634V458l-34 22-34-47z" fill="url(#lavender)" stroke="#86739d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M660 369q42 48 84 0" fill="none" stroke="#8f7aa8" stroke-width="5"/>
+    <text x="702" y="490" text-anchor="middle" fill="#59467c" font-family="Arial,sans-serif" font-size="39" font-weight="700" letter-spacing="5">BTS</text>
+    <text x="702" y="526" text-anchor="middle" fill="#725b90" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">PURPLE EDITION</text>
+    <path d="M657 548h90" stroke="#a18bb9" stroke-width="4"/>
+    <circle cx="702" cy="578" r="14" fill="#b59ccb"/>
+    <path d="m702 558 5 13 14 2-10 9 2 14-11-7-11 7 2-14-10-9 14-2z" fill="#f6f0fb"/>
+  </g>
+
+  <g filter="url(#shadow)" transform="rotate(7 1020 610)">
+    <path d="M950 469h148l16 125-24 154h-73l-11-116-12 116h-73l-24-154z" fill="#788ba7" stroke="#536781" stroke-width="6" stroke-linejoin="round"/>
+    <path d="m950 494 21 112 32 19m95-131-20 112-34 19m-39-19v141" fill="none" stroke="#b6c3d2" stroke-width="4"/>
+    <rect x="1032" y="502" width="43" height="36" rx="3" fill="#eee7f5" stroke="#77628f" stroke-width="3"/>
+    <text x="1053" y="519" text-anchor="middle" fill="#59467c" font-family="Arial,sans-serif" font-size="10" font-weight="700">ARMY</text>
+    <text x="1053" y="532" text-anchor="middle" fill="#8062b0" font-family="Arial,sans-serif" font-size="9">BTS</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="190" y="500" width="128" height="166" rx="7" fill="#fbf8ff" stroke="#8b77a4" stroke-width="4"/>
+    <rect x="203" y="514" width="102" height="136" rx="4" fill="#e9e0f2"/>
+    <path d="M254 533v77m-31-39h62" stroke="#b6a1cf" stroke-width="4"/>
+    <circle cx="254" cy="554" r="15" fill="#8f79aa"/>
+    <path d="M225 603q29-36 58 0" fill="#b8a4d0"/>
+    <text x="254" y="642" text-anchor="middle" fill="#59467c" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">ARMY CARD</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="810" y="602" width="104" height="64" rx="6" fill="#f8f2ff" stroke="#9d89b6" stroke-width="3"/>
+    <circle cx="836" cy="627" r="12" fill="#967bb4"/><path d="m836 610 4 11 12 1-9 8 3 12-10-6-10 6 2-12-9-8 12-1z" fill="#e9ddf5"/>
+    <circle cx="879" cy="627" r="12" fill="#c1add8"/><path d="m879 610 4 11 12 1-9 8 3 12-10-6-10 6 2-12-9-8 12-1z" fill="#f8f2ff"/>
+    <text x="862" y="657" text-anchor="middle" fill="#59467c" font-family="Arial,sans-serif" font-size="8" letter-spacing="1">BTS STICKERS</text>
+  </g>
+
+  <g filter="url(#shadow)" transform="rotate(-7 113 594)">
+    <rect x="53" y="529" width="112" height="130" rx="8" fill="#e5d9f2" stroke="#907ca8" stroke-width="4"/>
+    <path d="M76 558h66m-66 16h52m-52 16h62" stroke="#b9a7ce" stroke-width="3" stroke-linecap="round"/>
+    <text x="109" y="625" text-anchor="middle" fill="#59467c" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">BTS</text>
+  </g>
+
+  <g fill="#8c75aa" filter="url(#shadow)">
+    <circle cx="318" cy="690" r="20" fill="#e8dff2" stroke="#8c75aa" stroke-width="4"/>
+    <path d="m318 675 5 10 11 2-8 8 2 12-10-6-10 6 2-12-8-8 11-2z" fill="#8c75aa"/>
+    <circle cx="770" cy="694" r="17" fill="#efe9f6" stroke="#8c75aa" stroke-width="4"/>
+    <path d="m770 681 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#8c75aa"/>
+  </g>
+</svg>

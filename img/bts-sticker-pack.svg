@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800">
+  <rect width="640" height="800" fill="#f0ebf5"/>
+  <circle cx="320" cy="390" r="230" fill="#e6dcef"/>
+  <rect x="105" y="84" width="430" height="630" rx="23" fill="#fff" stroke="#b6a4ca" stroke-width="7"/>
+  <path d="M105 107q0-23 23-23h384q23 0 23 23v90H105z" fill="#8062a4"/>
+  <text x="320" y="142" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="3">BTS STICKER PACK</text>
+  <text x="320" y="176" text-anchor="middle" fill="#e7dff0" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">ARMY PURPLE EDITION</text>
+  <g stroke="#816a9d" stroke-width="4">
+    <path d="m194 245 13 27 30 4-22 21 5 30-26-14-26 14 5-30-22-21 30-4z" fill="#d9c6ed"/>
+    <path d="m320 235 13 27 30 4-22 21 5 30-26-14-26 14 5-30-22-21 30-4z" fill="#eee7f6"/>
+    <path d="m446 245 13 27 30 4-22 21 5 30-26-14-26 14 5-30-22-21 30-4z" fill="#c6afdF"/>
+    <circle cx="207" cy="399" r="39" fill="#efe9f6"/>
+    <circle cx="320" cy="399" r="39" fill="#d7c6e8"/>
+    <circle cx="433" cy="399" r="39" fill="#e7d8f0"/>
+    <path d="M178 514c18-39 40-57 61-57s43 18 61 57v15H178z" fill="#c4afd9"/>
+    <path d="M291 514c18-39 40-57 61-57s43 18 61 57v15H291z" fill="#e6d9ef"/>
+    <path d="M404 514c18-39 40-57 61-57s43 18 61 57v15H404z" fill="#d3c1e4"/>
+  </g>
+  <g fill="#59467c" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="207" y="405">BTS</text><text x="320" y="405">ARMY</text><text x="433" y="405">BTS</text>
+  </g>
+  <g fill="#a18ab8">
+    <path d="m224 576 8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z"/>
+    <path d="m416 576 8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z"/>
+  </g>
+  <text x="320" y="674" text-anchor="middle" fill="#77618e" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">STARS · HEARTS · PURPLE</text>
+</svg>

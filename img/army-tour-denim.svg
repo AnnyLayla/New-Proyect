@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800">
+  <rect width="640" height="800" fill="#e8edf2"/>
+  <circle cx="320" cy="390" r="205" fill="#d8e1eb"/>
+  <path d="M193 130h254l28 245-38 306H318l-18-250-18 250H166l-38-306z" fill="#7188a6" stroke="#465b79" stroke-width="9" stroke-linejoin="round"/>
+  <path d="m193 130 21 233 86 55m87-288-21 233-86 55m0-55v318m18-318v318" fill="none" stroke="#9eafc5" stroke-width="6"/>
+  <path d="M193 177h254m-152 0v82m-66-82v51m152-51v51" fill="none" stroke="#465b79" stroke-width="6"/>
+  <path d="M361 191h63v55h-63z" fill="#eee8f5" stroke="#59467c" stroke-width="4"/>
+  <g fill="#59467c" text-anchor="middle" font-family="Arial,sans-serif">
+    <text x="392" y="215" font-size="14" font-weight="700" letter-spacing="2">ARMY</text>
+    <text x="392" y="234" font-size="12" letter-spacing="2">BTS</text>
+  </g>
+  <path d="m321 450 8 17 18 2-13 12 4 18-17-9-16 9 3-18-13-12 18-2z" fill="#e9e2f1"/>
+</svg>
