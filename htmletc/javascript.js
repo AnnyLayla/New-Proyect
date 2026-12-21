@@ -26,6 +26,43 @@ const currency = new Intl.NumberFormat('es-AR', {
     maximumFractionDigits: 0
 });
 
+document.querySelectorAll('.add-to-cart[data-options]').forEach((button) => {
+    const productCard = button.closest('.product-card');
+    if (!productCard) return;
+
+    const optionLabel = button.dataset.optionLabel || 'Opción';
+    const options = button.dataset.options.split(',').map((option) => option.trim()).filter(Boolean);
+    if (options.length === 0) return;
+
+    const selectId = `option-${Array.from(document.querySelectorAll('.add-to-cart[data-options]')).indexOf(button) + 1}`;
+    const field = document.createElement('div');
+    field.className = 'product-options';
+
+    const label = document.createElement('label');
+    label.htmlFor = selectId;
+    label.textContent = `Elegí ${optionLabel.toLowerCase()}`;
+
+    const select = document.createElement('select');
+    select.id = selectId;
+    select.className = 'product-option';
+    select.required = true;
+
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = `Seleccionar ${optionLabel.toLowerCase()}`;
+    select.append(placeholder);
+
+    options.forEach((option) => {
+        const selectOption = document.createElement('option');
+        selectOption.value = option;
+        selectOption.textContent = option;
+        select.append(selectOption);
+    });
+
+    field.append(label, select);
+    button.before(field);
+});
+
 menuToggle.addEventListener('click', () => {
     const isOpen = menu.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', String(isOpen));
@@ -140,6 +177,7 @@ document.querySelectorAll('.add-to-cart').forEach((button) => {
         const productCard = button.closest('.product-card');
         const priceElement = productCard ? productCard.querySelector('.price') : null;
         const price = priceElement ? Number(priceElement.textContent.replace(/\D/g, '')) : 0;
+        const optionSelect = productCard ? productCard.querySelector('.product-option') : null;
 
         if (!productName || !Number.isSafeInteger(price) || price <= 0) {
             console.error('No se pudo agregar el producto: falta un nombre o precio válido.');
@@ -147,11 +185,21 @@ document.querySelectorAll('.add-to-cart').forEach((button) => {
             return;
         }
 
-        const item = cart.get(productName);
-        cart.set(productName, { price, quantity: item ? item.quantity + 1 : 1 });
+        if (optionSelect && !optionSelect.value) {
+            optionSelect.focus();
+            showToast(`Elegí ${button.dataset.optionLabel.toLowerCase()} antes de agregar`);
+            return;
+        }
+
+        const optionLabel = optionSelect && optionSelect.value
+            ? `${button.dataset.optionLabel}: ${optionSelect.value}`
+            : '';
+        const cartKey = optionLabel ? `${productName} — ${optionLabel}` : productName;
+        const item = cart.get(cartKey);
+        cart.set(cartKey, { price, quantity: item ? item.quantity + 1 : 1 });
         orderComplete = false;
         renderCart();
-        showToast(`${productName} se agregó a tu bolsa`);
+        showToast(`${cartKey} se agregó a tu bolsa`);
     });
 });
 
