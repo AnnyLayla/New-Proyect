@@ -15,15 +15,59 @@ const orderSuccess = document.querySelector('#order-success');
 const orderSuccessMessage = document.querySelector('#order-success-message');
 const continueShopping = document.querySelector('#continue-shopping');
 const toast = document.querySelector('.toast');
+const ratingForm = document.querySelector('#rating-form');
+const ratingStatus = document.querySelector('#rating-status');
 const emailConfig = window.FENIX_EMAIL_CONFIG || {};
 const cart = new Map();
 let orderComplete = false;
 let toastTimeout;
 
+const ratingStorageKey = 'fenix-page-rating';
+
 const currency = new Intl.NumberFormat('es-AR', {
     style: 'currency',
     currency: 'ARS',
     maximumFractionDigits: 0
+});
+
+function setRatingStatus(message, isError) {
+    ratingStatus.textContent = message;
+    ratingStatus.classList.toggle('is-error', Boolean(isError));
+}
+
+try {
+    const savedRating = JSON.parse(window.localStorage.getItem(ratingStorageKey) || 'null');
+    if (savedRating && Number.isInteger(savedRating.rating) && savedRating.rating >= 1 && savedRating.rating <= 5) {
+        const selectedRating = ratingForm.querySelector(`input[name="rating"][value="${savedRating.rating}"]`);
+        if (selectedRating) selectedRating.checked = true;
+        ratingForm.elements.comment.value = typeof savedRating.comment === 'string' ? savedRating.comment : '';
+        setRatingStatus('Ya guardaste una valoración en este navegador. Podés actualizarla.');
+    }
+} catch (error) {
+    console.error('No se pudo leer la valoración guardada en este navegador.', error);
+    setRatingStatus('No se pudo cargar la valoración guardada en este navegador.', true);
+}
+
+ratingForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const formData = new FormData(ratingForm);
+    const rating = Number(formData.get('rating'));
+    const comment = String(formData.get('comment') || '').trim();
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        setRatingStatus('Elegí una puntuación de 1 a 5 estrellas.', true);
+        return;
+    }
+
+    try {
+        window.localStorage.setItem(ratingStorageKey, JSON.stringify({ rating, comment }));
+    } catch (error) {
+        console.error('No se pudo guardar la valoración en este navegador.', error);
+        setRatingStatus('No se pudo guardar la valoración en este navegador.', true);
+        return;
+    }
+
+    setRatingStatus('¡Gracias! Tu valoración quedó guardada solo en este navegador; no se envió a Google.');
 });
 
 document.querySelectorAll('.add-to-cart[data-options]').forEach((button) => {

@@ -151,6 +151,27 @@ button { font: inherit; }
 .news-copy a span { margin-left: 5px; color: #7351a6; font-size: 12px; }
 .news-disclaimer { margin: 18px 0 0; color: var(--muted); font-size: 9px; }
 
+.rating-section { padding: 82px 0; background: #f1edf5; }
+.rating-layout { display: grid; grid-template-columns: 1fr minmax(280px, .8fr); align-items: center; gap: clamp(32px, 8vw, 100px); }
+.rating-layout .eyebrow { margin-bottom: 10px; color: #7351a6; }
+.rating-layout h2 { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); font-weight: 600; letter-spacing: -.04em; }
+.rating-layout > div > p:not(.eyebrow) { max-width: 470px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.rating-layout .rating-disclaimer { font-size: 10px; }
+.rating-form { display: grid; gap: 12px; }
+.rating-fieldset { margin: 0; padding: 0; border: 0; }
+.rating-fieldset legend, .rating-comment-label { margin-bottom: 8px; font-size: 11px; font-weight: 700; }
+.rating-options { display: flex; flex-direction: row-reverse; justify-content: flex-end; width: fit-content; }
+.rating-options input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.rating-options label { padding: 0 3px; color: #c9c0d2; cursor: pointer; font-size: 32px; line-height: 1.2; }
+.rating-options label:hover, .rating-options label:hover ~ label, .rating-options input:checked ~ label { color: #8062b0; }
+.rating-options input:focus-visible + label { outline: 2px solid #7351a6; outline-offset: 3px; }
+.rating-comment-label { display: block; margin-bottom: -6px; }
+.rating-form textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 0; color: var(--ink); background: #fffdfa; font: inherit; font-size: 12px; resize: vertical; }
+.rating-submit { justify-content: space-between; border: 0; color: #fffdfa; background: #292524; cursor: pointer; }
+.rating-submit:hover { background: #59467c; }
+.rating-status { min-height: 18px; margin: 0; color: #59467c; font-size: 11px; line-height: 1.5; }
+.rating-status.is-error { color: #a12e40; }
+
 .site-footer { padding: 45px 6.5% 18px; color: #fffdfa; background: #252321; }
 .footer-main { display: flex; align-items: start; justify-content: space-between; gap: 30px; padding-bottom: 42px; }
 .footer-brand { display: inline-block; }
@@ -238,6 +259,8 @@ button { font: inherit; }
     .product-info h3 { font-size: 15px; }
     .product-tag { top: 8px; left: 8px; font-size: 7px; }
     .manifesto { padding: 72px 18px; }
+    .rating-section { padding: 65px 0; }
+    .rating-layout { grid-template-columns: 1fr; gap: 24px; }
     .news-card { grid-template-columns: 34% 1fr; min-height: 220px; }
     .news-copy { padding: 15px; }
     .news-copy h3 { font-size: 16px; }
