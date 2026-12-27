@@ -322,8 +322,59 @@ function buildOrderParameters(customer, orderNumber, orderDate, itemLines, total
         customer_phone: customer.phone,
         delivery_address: customer.address,
         order_items: itemLines,
-        order_total: currency.format(total)
+        order_total: currency.format(total),
+        cliente_nombre: customer.name,
+        cliente_email: customer.email,
+        cliente_telefono: customer.phone,
+        detalle_carrito: itemLines,
+        total_compra: currency.format(total)
     };
+}
+
+async function enviarPedido(nombreCliente, emailCliente, telefonoCliente, carrito, datosExtra = {}) {
+    const detalleCarrito = carrito
+        .map((producto) => `- ${producto.nombre} (x${producto.cantidad}) - ${currency.format(producto.precio * producto.cantidad)}`)
+        .join('\n');
+    const totalCompra = carrito.reduce((total, producto) => total + producto.precio * producto.cantidad, 0);
+    const datosPedido = {
+        cliente_nombre: nombreCliente,
+        cliente_email: emailCliente,
+        cliente_telefono: telefonoCliente,
+        detalle_carrito: detalleCarrito,
+        total_compra: currency.format(totalCompra),
+        ...datosExtra
+    };
+
+    try {
+        await window.emailjs.send(
+            emailConfig.serviceId,
+            emailConfig.orderTemplateId,
+            {
+                ...datosPedido,
+                to_email: emailConfig.shopEmail
+            },
+            { publicKey: emailConfig.publicKey }
+        );
+    } catch (error) {
+        error.pedidoEtapa = 'vendedor';
+        throw error;
+    }
+
+    try {
+        await window.emailjs.send(
+            emailConfig.serviceId,
+            emailConfig.receiptTemplateId,
+            {
+                ...datosPedido,
+                to_email: emailCliente
+            },
+            { publicKey: emailConfig.publicKey }
+        );
+        return true;
+    } catch (error) {
+        error.pedidoEtapa = 'cliente';
+        throw error;
+    }
 }
 
 checkoutForm.addEventListener('submit', async (event) => {
@@ -350,40 +401,35 @@ checkoutForm.addEventListener('submit', async (event) => {
         .join('\n');
     const total = Array.from(cart.values()).reduce((sum, item) => sum + item.price * item.quantity, 0);
     const orderParameters = buildOrderParameters(customer, orderNumber, orderDate, itemLines, total);
+    const carritoPedido = Array.from(cart.entries()).map(([nombre, item]) => ({
+        nombre,
+        cantidad: item.quantity,
+        precio: item.price
+    }));
 
     checkoutSubmit.disabled = true;
     checkoutSubmit.textContent = 'ENVIANDO PEDIDO…';
 
-    try {
-        await window.emailjs.send(
-            emailConfig.serviceId,
-            emailConfig.orderTemplateId,
-            orderParameters,
-            { publicKey: emailConfig.publicKey }
-        );
-    } catch (error) {
-        console.error('No se pudo enviar el pedido a la tienda.', error && error.status, error && error.text);
-        setCheckoutStatus('No se pudo enviar el pedido a la tienda. Revisá tu conexión e intentá nuevamente.', true);
-        checkoutSubmit.disabled = false;
-        checkoutSubmit.innerHTML = 'ENVIAR PEDIDO <span aria-hidden="true">↗</span>';
-        return;
-    }
-
     let receiptSent = true;
-    await new Promise((resolve) => window.setTimeout(resolve, 1100));
     try {
-        await window.emailjs.send(
-            emailConfig.serviceId,
-            emailConfig.receiptTemplateId,
-            {
-                ...orderParameters,
-                to_email: customer.email
-            },
-            { publicKey: emailConfig.publicKey }
+        await enviarPedido(
+            customer.name,
+            customer.email,
+            customer.phone,
+            carritoPedido,
+            orderParameters
         );
     } catch (error) {
+        if (error.pedidoEtapa === 'vendedor') {
+            console.error('No se pudo enviar el pedido a la tienda.', error.status, error.text);
+            setCheckoutStatus('No se pudo enviar el pedido a la tienda. Revisá tu conexión e intentá nuevamente.', true);
+            checkoutSubmit.disabled = false;
+            checkoutSubmit.innerHTML = 'ENVIAR PEDIDO <span aria-hidden="true">↗</span>';
+            return;
+        }
+
         receiptSent = false;
-        console.error('El pedido llegó a la tienda, pero no se pudo enviar el correo de confirmación.', error && error.status, error && error.text);
+        console.error('El pedido llegó a la tienda, pero no se pudo enviar el correo de confirmación.', error.status, error.text);
     }
 
     cart.clear();
