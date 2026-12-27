@@ -1,0 +1,13 @@
+# Exported from Render on 2026-12-27T01:05:58Z
+version: "1"
+projects:
+- name: Merch BTS
+  environments:
+  - name: Production
+    services:
+    - type: web
+      name: merch-bts-store
+      runtime: static
+      repo: https://github.com/AnnyLayla/New-Proyect
+      staticPublishPath: .
+      autoDeployTrigger: commit
