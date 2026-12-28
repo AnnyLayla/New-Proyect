@@ -377,6 +377,34 @@ async function enviarPedido(nombreCliente, emailCliente, telefonoCliente, carrit
     }
 }
 
+async function pagarConMercadoPago(carritoPedido, customer) {
+    const response = await fetch("https://fenix-mp-backend.onrender.com/create-preference", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            items: carritoPedido.map((prod) => ({
+                title: prod.nombre,
+                quantity: prod.cantidad,
+                unit_price: prod.precio
+            })),
+            payer: {
+                name: customer.name,
+                email: customer.email
+            }
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.init_point) {
+        throw new Error(data.error || "No se pudo iniciar el pago con Mercado Pago.");
+    }
+
+    return data.init_point;
+}
+
 checkoutForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     setCheckoutStatus('', false);
@@ -432,14 +460,36 @@ checkoutForm.addEventListener('submit', async (event) => {
         console.error('El pedido llegó a la tienda, pero no se pudo enviar el correo de confirmación.', error.status, error.text);
     }
 
-    cart.clear();
-    orderComplete = true;
-    orderSuccessMessage.textContent = receiptSent
-        ? `El pedido ${orderNumber} llegó a la tienda. Enviamos la confirmación y la imagen de agradecimiento a ${customer.email}.`
-        : `El pedido ${orderNumber} llegó a la tienda, pero no pudimos enviar la confirmación a ${customer.email}. La tienda se pondrá en contacto.`;
-    renderCart();
-    checkoutSubmit.disabled = false;
-    checkoutSubmit.innerHTML = 'ENVIAR PEDIDO <span aria-hidden="true">↗</span>';
+    checkoutSubmit.textContent = 'REDIRIGIENDO A MERCADO PAGO…';
+
+    try {
+        const initPoint = await pagarConMercadoPago(carritoPedido, customer);
+        cart.clear();
+        renderCart();
+        window.location.href = initPoint;
+        return;
+    } catch (error) {
+        console.error('Error al iniciar Mercado Pago:', error);
+        cart.clear();
+        orderComplete = true;
+        orderSuccessMessage.textContent = receiptSent
+            ? `El pedido ${orderNumber} llegó a la tienda y te enviamos el comprobante a ${customer.email}, pero no pudimos abrir Mercado Pago automáticamente. Escribinos para coordinar el pago.`
+            : `El pedido ${orderNumber} llegó a la tienda, pero no pudimos enviar el correo ni abrir Mercado Pago automáticamente. La tienda se pondrá en contacto.`;
+        renderCart();
+        checkoutSubmit.disabled = false;
+        checkoutSubmit.innerHTML = 'ENVIAR PEDIDO <span aria-hidden="true">↗</span>';
+    }
 });
+
+// Detecta cuando el cliente vuelve desde Mercado Pago
+const mpParams = new URLSearchParams(window.location.search);
+const mpStatus = mpParams.get('pago');
+if (mpStatus === 'aprobado') {
+    showToast('¡Pago aprobado en Mercado Pago! Gracias por tu compra.');
+} else if (mpStatus === 'pendiente') {
+    showToast('Tu pago quedó pendiente de acreditación en Mercado Pago.');
+} else if (mpStatus === 'rechazado') {
+    showToast('El pago fue rechazado o cancelado. Podés intentar nuevamente.');
+}
 
 renderCart();
