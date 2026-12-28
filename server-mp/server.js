@@ -28,25 +28,25 @@ app.post("/create-preference", async (req, res) => {
       return res.status(400).json({ error: "El carrito está vacío." });
     }
 
+    const frontendUrl = (process.env.FRONTEND_URL || "https://merch-bts-store.onrender.com").replace(/\/$/, "");
     const preference = new Preference(client);
 
     const body = {
       items: items.map((item) => ({
-        title: item.title,
+        title: String(item.title),
         quantity: Number(item.quantity),
         unit_price: Number(item.unit_price),
         currency_id: "ARS"
       })),
-      payer: payer ? {
-        name: payer.name,
+      payer: payer?.email ? {
+        name: payer.name || "Cliente",
         email: payer.email
       } : undefined,
       back_urls: {
-        success: `${process.env.FRONTEND_URL}?pago=aprobado`,
-        failure: `${process.env.FRONTEND_URL}?pago=rechazado`,
-        pending: `${process.env.FRONTEND_URL}?pago=pendiente`
-      },
-      auto_return: "approved"
+        success: `${frontendUrl}?pago=aprobado`,
+        failure: `${frontendUrl}?pago=rechazado`,
+        pending: `${frontendUrl}?pago=pendiente`
+      }
     };
 
     const result = await preference.create({ body });
@@ -56,8 +56,10 @@ app.post("/create-preference", async (req, res) => {
       init_point: result.init_point
     });
   } catch (error) {
-    console.error("Error al crear preferencia:", error);
-    res.status(500).json({ error: "No se pudo iniciar el pago con Mercado Pago." });
+    console.error("Error al crear preferencia:", error?.message || error);
+    res.status(500).json({
+      error: error?.message || "No se pudo iniciar el pago con Mercado Pago."
+    });
   }
 });
 
