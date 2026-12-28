@@ -458,6 +458,7 @@ checkoutForm.addEventListener('submit', async (event) => {
     }
 });
 
+// Cuando el cliente vuelve de Mercado Pago:
 async function procesarRegresoMercadoPago() {
     const mpParams = new URLSearchParams(window.location.search);
     const mpStatus = mpParams.get('pago');
@@ -494,6 +495,7 @@ async function procesarRegresoMercadoPago() {
         showToast('El pago fue rechazado o cancelado. Podés intentar nuevamente.');
     }
 
+    // Limpia el parámetro ?pago= de la URL para no reenviar el mail si recarga la página
     window.history.replaceState({}, document.title, window.location.pathname);
 }
 
