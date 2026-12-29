@@ -8,9 +8,17 @@ dotenv.config();
 const app = express();
 app.use(express.json());
 
-app.use(cors({
-  origin: process.env.FRONTEND_URL || "*"
-}));
+const configuredFrontendUrl = (process.env.FRONTEND_URL || "https://merch-bts-store.onrender.com").trim();
+const markdownFrontendUrl = configuredFrontendUrl.match(/^\[[^\]]+\]\((https?:\/\/[^)\s]+)\)$/);
+const parsedFrontendUrl = new URL(markdownFrontendUrl ? markdownFrontendUrl[1] : configuredFrontendUrl);
+
+if (parsedFrontendUrl.protocol !== "http:" && parsedFrontendUrl.protocol !== "https:") {
+  throw new Error("FRONTEND_URL debe ser una URL HTTP o HTTPS válida.");
+}
+
+const frontendUrl = parsedFrontendUrl.origin;
+
+app.use(cors({ origin: frontendUrl }));
 
 const client = new MercadoPagoConfig({
   accessToken: process.env.MP_ACCESS_TOKEN
@@ -28,7 +36,6 @@ app.post("/create-preference", async (req, res) => {
       return res.status(400).json({ error: "El carrito está vacío." });
     }
 
-    const frontendUrl = (process.env.FRONTEND_URL || "https://merch-bts-store.onrender.com").replace(/\/$/, "");
     const preference = new Preference(client);
 
     const body = {

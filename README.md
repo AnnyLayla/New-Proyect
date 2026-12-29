@@ -21,7 +21,7 @@ El envío de pedidos usa EmailJS desde el navegador. Vinculá tu Gmail como serv
 
 Creá dos plantillas en EmailJS y configurá el campo **To Email** de ambas como `{{to_email}}`. La plantilla del negocio debe mostrar `{{order_number}}`, `{{order_date}}`, `{{customer_name}}`, `{{customer_email}}`, `{{customer_phone}}`, `{{delivery_address}}`, `{{order_items}}` y `{{order_total}}`. La plantilla del cliente usa `{{customer_name}}`, `{{order_number}}`, `{{order_items}}` y `{{order_total}}`. En **Attachments** de la plantilla del cliente, subí `img/tarjeta-de-agradecimiento.jpeg` como adjunto estático y agregá al HTML del mensaje `<img src="cid:tarjeta-de-agradecimiento.jpeg" alt="Gracias por tu compra">` para que se muestre dentro del correo.
 
-Para enviar correos, abrí la tienda desde un servidor local o publicala en HTTPS; `file://` no permite procesar pedidos. La web registra pedidos por correo, pero no procesa pagos.
+Para enviar correos, abrí la tienda desde un servidor local o publicala en HTTPS; `file://` no permite procesar pedidos. Los pagos se inician con el backend de Mercado Pago en `server-mp/`. En Render, configurá `MP_ACCESS_TOKEN` como variable secreta y `FRONTEND_URL` con la URL simple de la tienda (por ejemplo, `https://merch-bts-store.onrender.com`, sin corchetes ni formato de enlace). El backend usa ese origen para CORS y para las URLs de regreso del pago.
 
 ## Valoraciones y Google Ads
 
