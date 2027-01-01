@@ -24,6 +24,21 @@ const client = new MercadoPagoConfig({
   accessToken: process.env.MP_ACCESS_TOKEN
 });
 
+const PRINTFUL_VARIANTS = {
+  "BTS Youth Black Tee": {
+    XS: 5756712987,
+    S: 5756712988,
+    M: 5756712989,
+    L: 5756712990,
+    XL: 5756712991
+  }
+};
+
+function getPrintfulVariantId(title) {
+  const match = title.match(/^(.*?) — Talle: (XS|S|M|L|XL)$/);
+  return match ? PRINTFUL_VARIANTS[match[1]]?.[match[2]] : undefined;
+}
+
 app.get("/", (req, res) => {
   res.send("Backend de Fénix K-pop con Mercado Pago funcionando OK");
 });
@@ -84,12 +99,18 @@ app.post("/create-preference", async (req, res) => {
     const preference = new Preference(client);
 
     const body = {
-      items: items.map((item) => ({
-        title: String(item.title),
-        quantity: Number(item.quantity),
-        unit_price: Number(item.unit_price),
-        currency_id: "ARS"
-      })),
+      items: items.map((item) => {
+        const title = String(item.title);
+        const printfulVariantId = getPrintfulVariantId(title);
+
+        return {
+          ...(printfulVariantId ? { id: String(printfulVariantId) } : {}),
+          title,
+          quantity: Number(item.quantity),
+          unit_price: Number(item.unit_price),
+          currency_id: "ARS"
+        };
+      }),
       payer: payer?.email ? {
         name: payer.name || "Cliente",
         email: payer.email

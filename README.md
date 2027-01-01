@@ -27,6 +27,8 @@ Para enviar correos, abrí la tienda desde un servidor local o publicala en HTTP
 
 En el servicio `fenix-mp-backend` de Render, configurá `PRINTFUL_API_KEY` como variable secreta y desplegá el backend. Las rutas `GET /printful-productos` y `GET /printful-productos/:id` permiten consultar productos y variantes de la tienda Printful. Usá el ID de producto devuelto por la primera ruta en la segunda para ver los `sync_variant_id` de cada talle. Estas rutas son públicas; quitá las rutas del backend cuando termines de recopilar los IDs.
 
+El backend asocia los `sync_variant_id` XS–XL de Printful con `BTS Youth Black Tee` y los envía como ID de artículo en la preferencia de Mercado Pago. El talle XXL que ofrece la tienda todavía no tiene un ID asociado.
+
 ## Valoraciones y Google Ads
 
 La valoración actual es solo una demostración local: se guarda en el navegador de cada visitante, no se envía al negocio y no se conecta a Google Ads. Para Seller Ratings, Google requiere reseñas válidas obtenidas mediante sus programas o partners admitidos, además de las cuentas y verificaciones correspondientes. Esta web no tiene todavía una fuente centralizada de reseñas ni una compra confirmada que permita solicitar una reseña verificada; no se deben presentar valoraciones locales como reseñas de Google.
