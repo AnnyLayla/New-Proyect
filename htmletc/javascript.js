@@ -392,6 +392,15 @@ async function pagarConMercadoPago(carritoPedido, customer) {
             payer: {
                 name: customer.name,
                 email: customer.email
+            },
+            shipping: {
+                address1: customer.address1,
+                address2: customer.address2,
+                city: customer.city,
+                state_name: customer.stateName,
+                zip: customer.zip,
+                country_code: customer.countryCode,
+                phone: customer.phone
             }
         })
     });
@@ -422,8 +431,21 @@ checkoutForm.addEventListener('submit', async (event) => {
         name: String(formData.get('customer_name')).trim(),
         email: String(formData.get('customer_email')).trim(),
         phone: String(formData.get('customer_phone')).trim(),
-        address: String(formData.get('delivery_address')).trim()
+        address1: String(formData.get('address1')).trim(),
+        address2: String(formData.get('address2')).trim(),
+        city: String(formData.get('city')).trim(),
+        stateName: String(formData.get('state_name')).trim(),
+        zip: String(formData.get('zip')).trim(),
+        countryCode: String(formData.get('country_code')).trim(),
+        countryName: checkoutForm.elements.country_code.selectedOptions[0].textContent.trim()
     };
+    customer.address = [
+        customer.address1,
+        customer.address2,
+        `${customer.zip} ${customer.city}`,
+        customer.stateName,
+        customer.countryName
+    ].filter(Boolean).join(', ');
     const orderNumber = `FNX-${Date.now().toString(36).toUpperCase()}`;
     const orderDate = new Date().toLocaleString('es-AR');
     const itemLines = Array.from(cart.entries())

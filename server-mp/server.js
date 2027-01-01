@@ -90,11 +90,33 @@ app.get("/printful-productos/:id", async (req, res) => {
 
 app.post("/create-preference", async (req, res) => {
   try {
-    const { items, payer } = req.body;
+    const { items, payer, shipping } = req.body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ error: "El carrito está vacío." });
     }
+
+    const countryCode = typeof shipping?.country_code === "string"
+      ? shipping.country_code.trim().toUpperCase()
+      : "";
+    const requiredShippingFields = ["address1", "city", "state_name", "zip", "phone"];
+
+    if (
+      requiredShippingFields.some((field) => typeof shipping?.[field] !== "string" || shipping[field].trim() === "") ||
+      !/^[A-Z]{2}$/.test(countryCode)
+    ) {
+      return res.status(400).json({ error: "Completá todos los datos de envío obligatorios." });
+    }
+
+    const shippingDetails = {
+      address1: shipping.address1.trim(),
+      address2: typeof shipping.address2 === "string" ? shipping.address2.trim() : "",
+      city: shipping.city.trim(),
+      state_name: shipping.state_name.trim(),
+      zip: shipping.zip.trim(),
+      country_code: countryCode,
+      phone: shipping.phone.trim()
+    };
 
     const preference = new Preference(client);
 
@@ -115,6 +137,15 @@ app.post("/create-preference", async (req, res) => {
         name: payer.name || "Cliente",
         email: payer.email
       } : undefined,
+      metadata: {
+        shipping_address1: shippingDetails.address1,
+        shipping_address2: shippingDetails.address2,
+        shipping_city: shippingDetails.city,
+        shipping_state_name: shippingDetails.state_name,
+        shipping_zip: shippingDetails.zip,
+        shipping_country_code: shippingDetails.country_code,
+        shipping_phone: shippingDetails.phone
+      },
       back_urls: {
         success: `${frontendUrl}?pago=aprobado`,
         failure: `${frontendUrl}?pago=rechazado`,

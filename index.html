@@ -348,9 +348,31 @@
                 <input id="customer-email" name="customer_email" type="email" autocomplete="email" required>
                 <label for="customer-phone">Teléfono</label>
                 <input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" required>
-                <label for="delivery-address">Dirección de entrega</label>
-                <textarea id="delivery-address" name="delivery_address" rows="3" autocomplete="street-address" required></textarea>
-                <p class="privacy-note">Usaremos estos datos solo para gestionar el pedido y enviar su confirmación.</p>
+                <label for="delivery-address1">Calle y número</label>
+                <input id="delivery-address1" name="address1" autocomplete="address-line1" required>
+                <label for="delivery-address2">Piso / Depto (opcional)</label>
+                <input id="delivery-address2" name="address2" autocomplete="address-line2">
+                <label for="delivery-city">Ciudad</label>
+                <input id="delivery-city" name="city" autocomplete="address-level2" required>
+                <label for="delivery-state">Provincia / Estado</label>
+                <input id="delivery-state" name="state_name" autocomplete="address-level1" required>
+                <label for="delivery-zip">Código Postal</label>
+                <input id="delivery-zip" name="zip" autocomplete="postal-code" required>
+                <label for="delivery-country">País</label>
+                <select id="delivery-country" name="country_code" autocomplete="country" required>
+                    <option value="AR" selected>Argentina</option>
+                    <option value="BO">Bolivia</option>
+                    <option value="BR">Brasil</option>
+                    <option value="CL">Chile</option>
+                    <option value="CO">Colombia</option>
+                    <option value="MX">México</option>
+                    <option value="PY">Paraguay</option>
+                    <option value="PE">Perú</option>
+                    <option value="ES">España</option>
+                    <option value="US">Estados Unidos</option>
+                    <option value="UY">Uruguay</option>
+                </select>
+                <p class="privacy-note">Usaremos estos datos para procesar el pago, preparar el envío y confirmar tu pedido.</p>
                 <button class="button button-dark checkout-submit" id="checkout-submit" type="submit">ENVIAR PEDIDO <span aria-hidden="true">↗</span></button>
                 <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
             </form>
