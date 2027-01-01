@@ -40,11 +40,24 @@ const PRINTFUL_VARIANTS = {
     M: 5756805360,
     L: 5756805361,
     XL: 5756805362
+  },
+  "ARMY Names Tee": {
+    "2XS": 5757208178,
+    XS: 5757208179,
+    S: 5757208180,
+    M: 5757208181,
+    L: 5757208182,
+    XL: 5757208183,
+    "2XL": 5757208184,
+    "3XL": 5757208185,
+    "4XL": 5757208186,
+    "5XL": 5757208187,
+    "6XL": 5757208188
   }
 };
 
 function getPrintfulVariantId(title) {
-  const match = title.match(/^(.*?) — Talle: (XS|S|M|L|XL)$/);
+  const match = title.match(/^(.*?) — Talle: (2XS|XS|S|M|L|XL|[2-6]XL)$/);
   return match ? PRINTFUL_VARIANTS[match[1]]?.[match[2]] : undefined;
 }
 
