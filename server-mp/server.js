@@ -1,7 +1,8 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import { MercadoPagoConfig, Preference } from "mercadopago";
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { MercadoPagoConfig, Payment, Preference } from "mercadopago";
 
 dotenv.config();
 
@@ -23,6 +24,7 @@ app.use(cors({ origin: frontendUrl }));
 const client = new MercadoPagoConfig({
   accessToken: process.env.MP_ACCESS_TOKEN
 });
+const paymentApi = new Payment(client);
 
 const PRINTFUL_VARIANTS = {
   "BTS Youth Black Tee": {
@@ -125,6 +127,13 @@ app.post("/create-preference", async (req, res) => {
       phone: shipping.phone.trim()
     };
 
+    const printfulItems = items.flatMap((item) => {
+      const syncVariantId = getPrintfulVariantId(String(item.title));
+      return syncVariantId
+        ? [{ sync_variant_id: syncVariantId, quantity: Number(item.quantity) }]
+        : [];
+    });
+
     const preference = new Preference(client);
 
     const body = {
@@ -145,14 +154,18 @@ app.post("/create-preference", async (req, res) => {
         email: payer.email
       } : undefined,
       metadata: {
+        customer_name: payer?.name || "Cliente",
+        customer_email: typeof payer?.email === "string" ? payer.email.trim() : "",
         shipping_address1: shippingDetails.address1,
         shipping_address2: shippingDetails.address2,
         shipping_city: shippingDetails.city,
         shipping_state_name: shippingDetails.state_name,
         shipping_zip: shippingDetails.zip,
         shipping_country_code: shippingDetails.country_code,
-        shipping_phone: shippingDetails.phone
+        shipping_phone: shippingDetails.phone,
+        printful_items: JSON.stringify(printfulItems)
       },
+      notification_url: "https://fenix-mp-backend.onrender.com/webhooks/mercadopago",
       back_urls: {
         success: `${frontendUrl}?pago=aprobado`,
         failure: `${frontendUrl}?pago=rechazado`,
@@ -172,6 +185,173 @@ app.post("/create-preference", async (req, res) => {
       error: error?.message || "No se pudo iniciar el pago con Mercado Pago."
     });
   }
+});
+
+function getNotificationType(req) {
+  return String(req.body?.type || req.body?.topic || req.query.type || req.query.topic || "").toLowerCase();
+}
+
+function getNotificationPaymentId(req) {
+  return String(
+    req.query["data.id"] ||
+    req.query.data_id ||
+    req.body?.data?.id ||
+    req.query.id ||
+    req.body?.id ||
+    ""
+  ).trim();
+}
+
+function verifyMercadoPagoSignature(req, paymentId) {
+  const secret = process.env.MP_WEBHOOK_SECRET;
+  const signatureHeader = req.get("x-signature") || "";
+  const requestId = req.get("x-request-id") || "";
+
+  if (!secret || !signatureHeader || !requestId) return false;
+
+  const signatureParts = Object.fromEntries(
+    signatureHeader.split(",").map((part) => {
+      const [key, value] = part.trim().split("=");
+      return [key, value];
+    })
+  );
+  const timestamp = signatureParts.ts;
+  const receivedSignature = signatureParts.v1;
+  if (!timestamp || !receivedSignature || !/^[a-f\d]{64}$/i.test(receivedSignature)) return false;
+
+  const dataId = String(req.query["data.id"] || req.query.data_id || paymentId).toLowerCase();
+  const manifest = `id:${dataId};request-id:${requestId};ts:${timestamp};`;
+  const expectedSignature = createHmac("sha256", secret).update(manifest).digest();
+  const receivedSignatureBuffer = Buffer.from(receivedSignature, "hex");
+
+  return expectedSignature.length === receivedSignatureBuffer.length &&
+    timingSafeEqual(expectedSignature, receivedSignatureBuffer);
+}
+
+async function existeOrdenPrintful(externalId) {
+  const response = await fetch(`https://api.printful.com/orders/@${encodeURIComponent(externalId)}`, {
+    headers: {
+      Authorization: `Bearer ${process.env.PRINTFUL_API_KEY}`
+    },
+    signal: AbortSignal.timeout(10000)
+  });
+
+  if (response.status === 404) return false;
+  if (!response.ok) {
+    throw new Error(`Printful respondió HTTP ${response.status} al buscar la orden.`);
+  }
+
+  return true;
+}
+
+async function crearOrdenPrintful(paymentId, metadata) {
+  if (!process.env.PRINTFUL_API_KEY) {
+    throw new Error("PRINTFUL_API_KEY no está configurado.");
+  }
+
+  const printfulItems = JSON.parse(metadata.printful_items || "[]");
+  if (!Array.isArray(printfulItems) || printfulItems.length === 0) {
+    console.info(`El pago ${paymentId} no contiene artículos mapeados a Printful.`);
+    return;
+  }
+
+  const recipient = {
+    name: metadata.customer_name,
+    email: metadata.customer_email,
+    address1: metadata.shipping_address1,
+    address2: metadata.shipping_address2 || "",
+    city: metadata.shipping_city,
+    state_name: metadata.shipping_state_name,
+    country_code: metadata.shipping_country_code,
+    zip: metadata.shipping_zip,
+    phone: metadata.shipping_phone
+  };
+  const requiredRecipientValues = [
+    recipient.name,
+    recipient.email,
+    recipient.address1,
+    recipient.city,
+    recipient.state_name,
+    recipient.country_code,
+    recipient.zip,
+    recipient.phone
+  ];
+
+  if (requiredRecipientValues.some((value) => typeof value !== "string" || value.trim() === "")) {
+    throw new Error("Faltan datos de envío en los metadatos del pago.");
+  }
+
+  const items = printfulItems.map((item) => {
+    const syncVariantId = Number(item.sync_variant_id);
+    const quantity = Number(item.quantity);
+    if (!Number.isSafeInteger(syncVariantId) || syncVariantId <= 0 ||
+      !Number.isSafeInteger(quantity) || quantity <= 0) {
+      throw new Error("El carrito del pago contiene una variante o cantidad inválida.");
+    }
+
+    return { sync_variant_id: syncVariantId, quantity };
+  });
+  const externalId = `mp-${paymentId}`;
+
+  if (await existeOrdenPrintful(externalId)) {
+    console.info(`La orden Printful ${externalId} ya existe; se omite el duplicado.`);
+    return;
+  }
+
+  const response = await fetch("https://api.printful.com/orders", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.PRINTFUL_API_KEY}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      external_id: externalId,
+      recipient,
+      items,
+      confirm: false
+    }),
+    signal: AbortSignal.timeout(15000)
+  });
+
+  if (!response.ok) {
+    throw new Error(`Printful respondió HTTP ${response.status} al crear la orden.`);
+  }
+
+  console.info(`Se creó el borrador de Printful para el pago ${paymentId}.`);
+}
+
+const inFlightPayments = new Set();
+
+app.post("/webhooks/mercadopago", (req, res) => {
+  res.sendStatus(200);
+
+  if (getNotificationType(req) !== "payment") return;
+
+  const paymentId = getNotificationPaymentId(req);
+  if (!/^\d+$/.test(paymentId)) {
+    console.error("Notificación de Mercado Pago sin un ID de pago válido.");
+    return;
+  }
+
+  if (!verifyMercadoPagoSignature(req, paymentId)) {
+    console.error(`Firma inválida o MP_WEBHOOK_SECRET no configurado para el pago ${paymentId}.`);
+    return;
+  }
+
+  if (inFlightPayments.has(paymentId)) return;
+  inFlightPayments.add(paymentId);
+
+  paymentApi.get({ id: paymentId })
+    .then(async (payment) => {
+      if (payment.status !== "approved") return;
+      await crearOrdenPrintful(paymentId, payment.metadata || {});
+    })
+    .catch((error) => {
+      console.error(`Error procesando el pago ${paymentId} para Printful:`, error?.message || error);
+    })
+    .finally(() => {
+      inFlightPayments.delete(paymentId);
+    });
 });
 
 const PORT = process.env.PORT || 3000;
