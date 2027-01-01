@@ -23,6 +23,10 @@ Creá dos plantillas en EmailJS y configurá el campo **To Email** de ambas como
 
 Para enviar correos, abrí la tienda desde un servidor local o publicala en HTTPS; `file://` no permite procesar pedidos. Los pagos se inician con el backend de Mercado Pago en `server-mp/`. En Render, configurá `MP_ACCESS_TOKEN` como variable secreta y `FRONTEND_URL` con la URL simple de la tienda (por ejemplo, `https://merch-bts-store.onrender.com`, sin corchetes ni formato de enlace). El backend usa ese origen para CORS y para las URLs de regreso del pago.
 
+## Consulta temporal de productos Printful
+
+En el servicio `fenix-mp-backend` de Render, configurá `PRINTFUL_API_KEY` como variable secreta y desplegá el backend. Las rutas `GET /printful-productos` y `GET /printful-productos/:id` permiten consultar productos y variantes de la tienda Printful. Usá el ID de producto devuelto por la primera ruta en la segunda para ver los `sync_variant_id` de cada talle. Estas rutas son públicas; quitá las rutas del backend cuando termines de recopilar los IDs.
+
 ## Valoraciones y Google Ads
 
 La valoración actual es solo una demostración local: se guarda en el navegador de cada visitante, no se envía al negocio y no se conecta a Google Ads. Para Seller Ratings, Google requiere reseñas válidas obtenidas mediante sus programas o partners admitidos, además de las cuentas y verificaciones correspondientes. Esta web no tiene todavía una fuente centralizada de reseñas ni una compra confirmada que permita solicitar una reseña verificada; no se deben presentar valoraciones locales como reseñas de Google.

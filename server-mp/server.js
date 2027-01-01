@@ -28,6 +28,51 @@ app.get("/", (req, res) => {
   res.send("Backend de Fénix K-pop con Mercado Pago funcionando OK");
 });
 
+async function consultarPrintful(path) {
+  const response = await fetch(`https://api.printful.com${path}`, {
+    headers: {
+      Authorization: `Bearer ${process.env.PRINTFUL_API_KEY}`
+    },
+    signal: AbortSignal.timeout(10000)
+  });
+
+  if (!response.ok) {
+    throw new Error(`Printful respondió HTTP ${response.status}.`);
+  }
+
+  return response.json();
+}
+
+app.get("/printful-productos", async (req, res) => {
+  if (!process.env.PRINTFUL_API_KEY) {
+    return res.status(503).json({ error: "Printful no está configurado en el backend." });
+  }
+
+  try {
+    res.json(await consultarPrintful("/store/products"));
+  } catch (error) {
+    console.error("Error consultando productos de Printful:", error?.message || error);
+    res.status(502).json({ error: "No se pudieron obtener los productos de Printful." });
+  }
+});
+
+app.get("/printful-productos/:id", async (req, res) => {
+  if (!process.env.PRINTFUL_API_KEY) {
+    return res.status(503).json({ error: "Printful no está configurado en el backend." });
+  }
+
+  if (!/^\d+$/.test(req.params.id)) {
+    return res.status(400).json({ error: "El ID del producto debe ser numérico." });
+  }
+
+  try {
+    res.json(await consultarPrintful(`/store/products/${req.params.id}`));
+  } catch (error) {
+    console.error("Error consultando el producto de Printful:", error?.message || error);
+    res.status(502).json({ error: "No se pudo obtener el producto de Printful." });
+  }
+});
+
 app.post("/create-preference", async (req, res) => {
   try {
     const { items, payer } = req.body;
