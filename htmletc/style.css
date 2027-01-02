@@ -92,10 +92,17 @@ button { font: inherit; }
 .collection-flatlay figcaption { padding: 11px 15px; color: #7351a6; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .product-card { min-width: 0; }
+.product-gallery { position: relative; }
 .product-image { display: block; position: relative; aspect-ratio: .79; overflow: hidden; background-color: #e4d9d0; background-position: center; background-size: cover; }
-.product-image-shirt-black { background-image: url("../img/bts-tee-black.png"); }
-.product-image-shirt-white { background-image: url("../img/bts-tee-white.png"); }
-.product-image-shirt-lavender { background-image: url("../img/bts-tee-lavender.png"); }
+.product-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .24s ease; }
+.product-photo-front { opacity: 1; }
+.product-photo-back { opacity: 0; }
+.product-gallery[data-view="back"] .product-photo-front { opacity: 0; }
+.product-gallery[data-view="back"] .product-photo-back { opacity: 1; }
+.product-view-controls { position: absolute; z-index: 3; bottom: 10px; left: 50%; display: flex; gap: 3px; padding: 3px; transform: translateX(-50%); background: rgba(37, 35, 33, .58); }
+.product-view-button { min-width: 46px; padding: 5px 8px; border: 0; color: #fffdfa; background: transparent; cursor: pointer; font: inherit; font-size: 9px; line-height: 1.2; }
+.product-view-button[aria-pressed="true"] { color: var(--ink); background: #fffdfa; }
+.product-view-button:focus-visible { outline: 2px solid #fffdfa; outline-offset: 2px; }
 .product-image-hoodie { background-image: url("../img/bts-accessories-collection.png"); background-position: 75% center; }
 .product-image-sportswear { aspect-ratio: 4 / 3; background-image: url("../img/bts-sportwear-collection.png"); }
 .product-image-bag-black { background-image: url("../img/bts-tote-black.png"); }

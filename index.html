@@ -99,9 +99,17 @@
                 </figure>
                 <div class="product-grid">
                     <article class="product-card" id="remeras">
-                        <a class="product-image product-image-shirt-black" href="#remeras" aria-label="Remera negra BTS con ilustración de los integrantes">
-                            <span class="product-tag">BTS · YOUTH TEE</span>
-                        </a>
+                        <div class="product-gallery" data-product-gallery data-view="front">
+                            <a class="product-image product-image-shirt-black" href="#remeras" data-front="img/bts-youth-frente.jpg.jpg" data-back="img/bts-youth-atras.jpg.jpg" aria-label="Remera negra BTS Youth, vista de frente y espalda">
+                                <img class="product-photo product-photo-front" src="img/bts-youth-frente.jpg.jpg" alt="" aria-hidden="true" loading="lazy">
+                                <img class="product-photo product-photo-back" src="img/bts-youth-atras.jpg.jpg" alt="" aria-hidden="true" loading="lazy">
+                                <span class="product-tag">BTS · YOUTH TEE</span>
+                            </a>
+                            <div class="product-view-controls" role="group" aria-label="Elegir vista de BTS Youth Black Tee">
+                                <button class="product-view-button" type="button" data-image-view="front" aria-pressed="true">Frente</button>
+                                <button class="product-view-button" type="button" data-image-view="back" aria-pressed="false">Atrás</button>
+                            </div>
+                        </div>
                         <div class="product-info"><div><p class="product-type">REMERAS BTS</p><h3>BTS Youth Black Tee</h3></div><span class="price">$70.000</span></div>
                         <button class="add-to-cart" type="button" data-product="BTS Youth Black Tee" data-option-label="Talle" data-options="XS,S,M,L,XL,XXL">AGREGAR A MI BOLSA <span>+</span></button>
                     </article>

@@ -22,6 +22,27 @@ const cart = new Map();
 let orderComplete = false;
 let toastTimeout;
 
+document.querySelectorAll('[data-product-gallery]').forEach((gallery) => {
+    const imageLink = gallery.querySelector('.product-image');
+    const frontImage = gallery.querySelector('.product-photo-front');
+    const backImage = gallery.querySelector('.product-photo-back');
+    const frontSource = imageLink.dataset.front;
+
+    frontImage.src = frontSource;
+    backImage.src = imageLink.dataset.back || frontSource;
+
+    gallery.querySelectorAll('[data-image-view]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const selectedView = button.dataset.imageView;
+            gallery.dataset.view = selectedView;
+
+            gallery.querySelectorAll('[data-image-view]').forEach((viewButton) => {
+                viewButton.setAttribute('aria-pressed', String(viewButton.dataset.imageView === selectedView));
+            });
+        });
+    });
+});
+
 const ratingStorageKey = 'fenix-page-rating';
 
 const currency = new Intl.NumberFormat('es-AR', {
