@@ -104,6 +104,7 @@ button { font: inherit; }
 .product-view-button[aria-pressed="true"] { color: var(--ink); background: #fffdfa; }
 .product-view-button:focus-visible { outline: 2px solid #fffdfa; outline-offset: 2px; }
 .product-image-hoodie { background-image: url("../img/bts-accessories-collection.png"); background-position: 75% center; }
+.product-image-army-names-hoodie .product-photo { object-fit: contain; }
 .product-image-sportswear { aspect-ratio: 4 / 3; background-image: url("../img/bts-sportwear-collection.png"); }
 .product-image-bag-black { background-image: url("../img/bts-tote-black.png"); }
 .product-image-bag-cream { background-image: url("../img/bts-tote-cream.png"); }
